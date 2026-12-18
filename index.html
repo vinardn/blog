@@ -1,0 +1,1951 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Jurnal visual, cerita di balik lensa, dan catatan kreatif dari Alvin Ardian (vin.ard) — vinard.my.id."
+    />
+    <meta name="robots" content="index, follow" />
+    <title>Journal & Blog | Alvin Ardian (vin.ard)</title>
+    <link rel="icon" type="image/x-icon" href="image/Fav.png" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans + Instrument Serif (Selaras dengan Portofolio) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Konfigurasi Tema Tailwind (Identik dengan Portofolio) -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              serif: ['"Instrument Serif"', "Georgia", "serif"],
+            },
+            colors: {
+              brand: {
+                indigo: "#5B51D8",
+                violet: "#7C3AED",
+              },
+              surface: {
+                light: "#F7F7F4",
+                card: "#FFFFFF",
+                dark: "#0A0A0B",
+                darkCard: "#121215",
+              },
+            },
+            boxShadow: {
+              soft: "0 20px 45px -20px rgba(0, 0, 0, 0.08)",
+              float: "0 12px 35px -10px rgba(0, 0, 0, 0.14)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Gaya Minimal Tambahan: Glassmorphism, Tipografi Artikel, Animasi & Skeleton -->
+    <style>
+      img {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(113, 113, 122, 0.35);
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(113, 113, 122, 0.55);
+      }
+
+      .glass-bar {
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Animasi muncul halus saat scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+
+      /* Skeleton Shimmer */
+      .skeleton {
+        background: linear-gradient(
+          90deg,
+          rgba(161, 161, 170, 0.14) 25%,
+          rgba(161, 161, 170, 0.28) 50%,
+          rgba(161, 161, 170, 0.14) 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite linear;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+
+      /* Tipografi Bacaan Artikel (Editorial Prose Minimalis) */
+      .article-prose {
+        font-size: var(--reader-font-size, 1.03rem);
+        line-height: 1.85;
+        color: #27272a;
+        word-wrap: break-word;
+      }
+      .dark .article-prose {
+        color: #e4e4e7;
+      }
+      .article-prose p {
+        margin-bottom: 1.35em;
+      }
+      .article-prose h2 {
+        font-size: 1.5em;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        margin-top: 1.9em;
+        margin-bottom: 0.7em;
+        color: #09090b;
+      }
+      .dark .article-prose h2 {
+        color: #fafafa;
+      }
+      .article-prose h3 {
+        font-size: 1.22em;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.35;
+        margin-top: 1.6em;
+        margin-bottom: 0.55em;
+        color: #18181b;
+      }
+      .dark .article-prose h3 {
+        color: #f4f4f5;
+      }
+      .article-prose blockquote {
+        margin: 1.6em 0;
+        padding: 0.9em 1.25em;
+        border-left: 3px solid #5b51d8;
+        background: rgba(91, 81, 216, 0.05);
+        border-radius: 0 1rem 1rem 0;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-style: italic;
+        font-size: 1.28em;
+        line-height: 1.5;
+        color: #3f3f46;
+      }
+      .dark .article-prose blockquote {
+        background: rgba(91, 81, 216, 0.12);
+        color: #d4d4d8;
+      }
+      .article-prose ul,
+      .article-prose ol {
+        margin: 1em 0 1.4em 1.4em;
+      }
+      .article-prose ul {
+        list-style: disc;
+      }
+      .article-prose ol {
+        list-style: decimal;
+      }
+      .article-prose li {
+        margin-bottom: 0.45em;
+        padding-left: 0.2em;
+      }
+      .article-prose a {
+        color: #5b51d8;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-thickness: 1.5px;
+      }
+      .dark .article-prose a {
+        color: #a5b4fc;
+      }
+      .article-prose code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.86em;
+        padding: 0.15em 0.45em;
+        border-radius: 0.4rem;
+        background: rgba(113, 113, 122, 0.14);
+        color: #4f46e5;
+      }
+      .dark .article-prose code {
+        background: rgba(161, 161, 170, 0.18);
+        color: #c7d2fe;
+      }
+      .article-prose pre {
+        margin: 1.5em 0;
+        padding: 1.1em 1.25em;
+        border-radius: 1rem;
+        background: #18181b;
+        color: #f4f4f5;
+        overflow-x: auto;
+        font-size: 0.86em;
+        line-height: 1.65;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .article-prose pre code {
+        background: transparent;
+        color: inherit;
+        padding: 0;
+      }
+      .article-prose figure {
+        margin: 1.8em 0;
+      }
+      .article-prose img {
+        width: 100%;
+        height: auto;
+        border-radius: 1.1rem;
+        display: block;
+        background: #e4e4e7;
+      }
+      .dark .article-prose img {
+        background: #18181b;
+      }
+      .article-prose figcaption {
+        margin-top: 0.55em;
+        text-align: center;
+        font-size: 0.78em;
+        color: #71717a;
+      }
+      .article-prose hr {
+        margin: 2.2em auto;
+        width: 30%;
+        border: 0;
+        border-top: 1px solid rgba(113, 113, 122, 0.35);
+      }
+    </style>
+
+    <!-- Inisialisasi Tema Awal Tersinkron dengan Portofolio (FOUC-safe) -->
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("vinard-theme");
+          if (savedTheme === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
+          // Abaikan jika penyimpanan dibatasi browser/iframe
+        }
+      })();
+    </script>
+  </head>
+
+  <body
+    class="bg-surface-light dark:bg-surface-dark text-zinc-900 dark:text-zinc-100 font-sans antialiased overflow-x-clip transition-colors duration-300 selection:bg-brand-indigo selection:text-white"
+  >
+    <!-- Progress Scroll Bar Tipis di Paling Atas -->
+    <div class="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none">
+      <div
+        id="scroll-progress"
+        class="h-full bg-gradient-to-r from-brand-indigo via-brand-violet to-pink-500 w-0 transition-[width] duration-75"
+      ></div>
+    </div>
+
+    <!-- ==========================================
+         NAVBAR FLOATING MINIMALIS
+    =========================================== -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4">
+      <nav
+        class="max-w-7xl mx-auto h-16 px-4 sm:px-6 rounded-2xl glass-bar bg-white/80 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800/80 shadow-soft flex items-center justify-between transition-colors duration-300"
+      >
+        <!-- Brand Wordmark + Monogram SVG -->
+        <a
+          href="#beranda"
+          class="flex items-center gap-2.5 group focus:outline-none"
+          aria-label="Beranda Blog Alvin Ardian"
+        >
+          <span
+            class="w-9 h-9 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:rotate-6"
+          >
+            <svg viewBox="0 0 28 28" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 20L10.5 8L15 18" />
+              <path d="M13 18L18.5 8L23 20" />
+              <circle cx="23" cy="20" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-extrabold tracking-tight text-zinc-900 dark:text-white">
+              Alvin Ardian<span class="text-brand-indigo">.</span>
+            </span>
+            <span class="block text-[10px] font-medium text-zinc-500 dark:text-zinc-400 tracking-wide">
+              Journal · @vin.ard
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <div class="hidden md:flex items-center gap-1 bg-zinc-100/80 dark:bg-zinc-800/60 p-1 rounded-full border border-zinc-200/60 dark:border-zinc-700/50">
+          <a id="nav-portfolio-link" href="https://vinard.my.id" class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition">Portofolio</a>
+          <a href="#featured" class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition">Pilihan</a>
+          <a href="#artikel" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm transition">Blog</a>
+          <a href="#kontak" class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition">Kontak</a>
+        </div>
+
+        <!-- Aksi Kanan: Toggle Tema + Instagram + Mobile Trigger -->
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="w-10 h-10 rounded-xl flex items-center justify-center border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+            aria-label="Ubah tema gelap atau terang"
+            title="Ubah Tema"
+          >
+            <i id="theme-icon" class="fas fa-moon text-sm"></i>
+          </button>
+
+          <a
+            href="https://instagram.com/vin.ard"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-bold hover:opacity-90 active:scale-[0.98] transition shadow-sm"
+          >
+            <i class="fab fa-instagram text-sm"></i>
+            <span>Follow</span>
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden w-10 h-10 rounded-xl flex items-center justify-center border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+          >
+            <i id="mobile-menu-icon" class="fas fa-bars text-sm"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Drawer Menu Mobile -->
+      <div
+        id="mobile-menu"
+        class="md:hidden max-w-7xl mx-auto mt-2 rounded-2xl glass-bar bg-white/95 dark:bg-zinc-900/95 border border-zinc-200 dark:border-zinc-800 shadow-float overflow-hidden max-h-0 opacity-0 pointer-events-none transition-all duration-300"
+      >
+        <div class="p-3 flex flex-col gap-1">
+          <a id="mobile-portfolio-link" href="https://vinard.my.id" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">Portofolio Utama</a>
+          <a href="#featured" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">Artikel Pilihan</a>
+          <a href="#artikel" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">Semua Tulisan</a>
+          <a href="#kontak" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">Sapa & Diskusi</a>
+          <div class="pt-2 mt-1 border-t border-zinc-200 dark:border-zinc-800 flex gap-2">
+            <a href="https://instagram.com/vin.ard" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold">
+              <i class="fab fa-instagram"></i>
+              <span>@vin.ard</span>
+            </a>
+            <a href="https://vinard.my.id" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs font-bold">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+              <span>vinard.my.id</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==========================================
+           HERO SECTION: EDITORIAL JOURNAL MINIMALIS
+      =========================================== -->
+      <section
+        id="beranda"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-16 pb-10 sm:pb-14"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+          <!-- Kiri: Judul & Deskripsi -->
+          <div class="lg:col-span-8 space-y-4 sm:space-y-5">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 shadow-sm">
+              <span class="relative flex h-2 w-2 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-indigo opacity-60"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-indigo"></span>
+              </span>
+              <span class="text-[11px] sm:text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+                Personal Journal · Catatan Visual & Kreatif
+              </span>
+            </div>
+
+            <h1 class="text-[2.2rem] sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight leading-[1.06] text-zinc-900 dark:text-white">
+              Ruang Tulis &amp;
+              <span class="font-serif italic font-normal text-zinc-500 dark:text-zinc-400 text-[1.08em]">
+                cerita di balik
+              </span>
+              <span class="block sm:inline">setiap karya<span class="text-brand-indigo">.</span></span>
+            </h1>
+
+            <p class="text-sm sm:text-base lg:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+              Kumpulan esai singkat, proses kreatif fotografi, eksplorasi cahaya, hingga catatan perjalanan personal dari <strong class="text-zinc-800 dark:text-zinc-200 font-semibold">Alvin Ardian</strong>.
+            </p>
+          </div>
+
+          <!-- Kanan: Statistik Ringkas Blog -->
+          <div class="lg:col-span-4">
+            <div class="grid grid-cols-3 divide-x divide-zinc-200/80 dark:divide-zinc-800/80 bg-white/80 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-4 sm:p-5 text-center shadow-soft">
+              <div class="px-2">
+                <p id="stat-posts" class="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white tabular-nums">--</p>
+                <p class="text-[10.5px] sm:text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-1">Artikel</p>
+              </div>
+              <div class="px-2">
+                <p id="stat-topics" class="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white tabular-nums">--</p>
+                <p class="text-[10.5px] sm:text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-1">Topik</p>
+              </div>
+              <div class="px-2" title="Total kunjungan ke blog ini">
+                <p id="stat-visitors" class="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white tabular-nums">—</p>
+                <p class="text-[10.5px] sm:text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-1">Pengunjung</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Banner Info Mode Pratinjau / Koneksi API -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          id="status-banner"
+          class="hidden mb-8 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <div class="flex items-start sm:items-center gap-2.5">
+            <i class="fas fa-circle-info mt-0.5 sm:mt-0 shrink-0"></i>
+            <span id="status-banner-text">
+              Saat ini menampilkan <strong>artikel contoh</strong>. Masukkan URL Web App Apps Script Anda pada variabel <code class="font-mono font-bold">BLOG_CONFIG.apiUrl</code> untuk memuat tulisan asli dari Google Sheets.
+            </span>
+          </div>
+          <button
+            id="retry-live-btn"
+            type="button"
+            class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-800 text-white dark:bg-amber-200 dark:text-amber-950 font-bold text-xs hover:opacity-90 transition"
+          >
+            Sambungkan API
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           ARTIKEL UNGGULAN (FEATURED SPOTLIGHT)
+      =========================================== -->
+      <section
+        id="featured"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16"
+      >
+        <div id="featured-container">
+          <!-- Skeleton Featured -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-surface-darkCard border border-zinc-200/80 dark:border-zinc-800">
+            <div class="lg:col-span-7 skeleton min-h-[240px] sm:min-h-[340px]"></div>
+            <div class="lg:col-span-5 p-6 sm:p-10 space-y-4 flex flex-col justify-center">
+              <div class="skeleton h-4 w-28 rounded-full"></div>
+              <div class="skeleton h-9 w-full rounded-xl"></div>
+              <div class="skeleton h-9 w-4/5 rounded-xl"></div>
+              <div class="skeleton h-4 w-full rounded-lg"></div>
+              <div class="skeleton h-4 w-2/3 rounded-lg"></div>
+              <div class="skeleton h-10 w-36 rounded-xl mt-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           DAFTAR ARTIKEL, FILTER, SEARCH & BOOKMARK
+      =========================================== -->
+      <section
+        id="artikel"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-t border-zinc-200/80 dark:border-zinc-800/80"
+      >
+        <!-- Header Section -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-indigo block mb-2">
+              Archive &amp; Writings
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+              Semua Tulisan
+            </h2>
+          </div>
+
+          <!-- Status Sinkronisasi Database -->
+          <div class="flex items-center gap-2 self-start md:self-auto">
+            <span
+              id="sync-badge"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300"
+            >
+              <i class="fas fa-circle-notch animate-spin text-brand-indigo"></i>
+              <span>Memuat jurnal...</span>
+            </span>
+            <button
+              id="refresh-btn"
+              type="button"
+              class="w-9 h-9 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-brand-indigo hover:border-brand-indigo transition flex items-center justify-center"
+              title="Muat ulang artikel"
+              aria-label="Muat ulang artikel"
+            >
+              <i class="fas fa-rotate-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sticky Toolbar Filter Interaktif -->
+        <div class="sticky top-[76px] sm:top-[84px] z-30 mb-8 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 glass-bar bg-surface-light/88 dark:bg-surface-dark/88 border-y sm:border border-zinc-200/70 dark:border-zinc-800/70 sm:rounded-2xl sm:p-3.5 space-y-3">
+          <!-- Baris 1: Chip Kategori -->
+          <div
+            id="category-filters"
+            class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"
+            role="group"
+            aria-label="Filter kategori artikel"
+          >
+            <button type="button" data-category="ALL" class="filter-chip shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 transition">
+              Semua
+            </button>
+          </div>
+
+          <!-- Baris 2: Pencarian, Sort, Mode Tampilan -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="relative flex-grow min-w-[200px] sm:max-w-sm">
+              <i class="fas fa-magnifying-glass text-zinc-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Cari judul, topik, atau tag..."
+                class="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-brand-indigo/30 focus:border-brand-indigo transition"
+              />
+            </div>
+
+            <div class="flex items-center gap-2">
+              <select
+                id="sort-select"
+                aria-label="Urutkan artikel"
+                class="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 focus:outline-none focus:border-brand-indigo cursor-pointer"
+              >
+                <option value="newest">Terbaru</option>
+                <option value="oldest">Terlama</option>
+                <option value="title">Judul A–Z</option>
+              </select>
+
+              <!-- Switcher View: Grid vs List -->
+              <div class="inline-flex p-1 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800" role="group" aria-label="Mode tampilan daftar artikel">
+                <button type="button" data-view="grid" class="view-btn w-8 h-7 rounded-lg flex items-center justify-center text-xs bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 transition" title="Tampilan Kartu">
+                  <i class="fas fa-border-all"></i>
+                </button>
+                <button type="button" data-view="list" class="view-btn w-8 h-7 rounded-lg flex items-center justify-center text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition" title="Tampilan Editorial List">
+                  <i class="fas fa-list"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Jumlah Hasil -->
+        <div class="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 mb-5 px-0.5">
+          <p id="results-count">Memuat artikel...</p>
+          <button id="reset-filters-btn" type="button" class="hidden font-bold text-brand-indigo hover:underline">
+            Reset filter
+          </button>
+        </div>
+
+        <!-- Wadah Daftar Artikel -->
+        <div id="posts-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 min-h-[280px]">
+          <div class="skeleton rounded-3xl h-80"></div>
+          <div class="skeleton rounded-3xl h-80"></div>
+          <div class="skeleton rounded-3xl h-80"></div>
+        </div>
+
+        <!-- Pagination -->
+        <div id="load-more-wrap" class="hidden text-center mt-10">
+          <button
+            id="load-more-btn"
+            type="button"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm font-bold text-zinc-900 dark:text-white hover:border-brand-indigo hover:text-brand-indigo transition shadow-sm"
+          >
+            <span>Muat Artikel Lainnya</span>
+            <span id="load-more-remaining" class="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-[10px]"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           CTA / SAPA PENULIS & KOLABORASI
+      =========================================== -->
+      <section
+        id="kontak"
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20"
+      >
+        <div class="reveal relative overflow-hidden rounded-[2rem] bg-zinc-900 border border-zinc-800 text-white p-8 sm:p-12 lg:p-14">
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-brand-indigo/25 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-brand-violet/20 blur-3xl pointer-events-none"></div>
+
+          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="space-y-3 max-w-2xl">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-indigo-300 block">
+                Stay Connected
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                Follow instagramku untuk belajar bersama fotografi <span class="font-serif italic font-normal text-zinc-300">dari hal yang mudah</span>
+              </h2>
+              <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                Kunjungi arsip fotografi lengkap saya atau tonton edukasi fotografi secara gratis melalui konten/video saya di instagram.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="https://instagram.com/vin.ard"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white text-zinc-900 text-sm font-bold hover:bg-indigo-100 transition active:scale-[0.98]"
+              >
+                <i class="fab fa-instagram"></i>
+                <span>@vin.ard</span>
+              </a>
+              <a
+                href="https://vinard.my.id"
+                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/10 border border-white/15 text-white text-sm font-semibold hover:bg-white/20 transition active:scale-[0.98]"
+              >
+                <span>Lihat Portofolio</span>
+                <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==========================================
+         FOOTER MINIMALIS
+    =========================================== -->
+    <footer class="border-t border-zinc-200/80 dark:border-zinc-800/80 py-8 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <p>
+          &copy; <span id="year">2026</span> <strong class="text-zinc-800 dark:text-zinc-200">Alvin Ardian</strong> (<a href="https://instagram.com/vin.ard" target="_blank" rel="noopener noreferrer" class="hover:text-brand-indigo transition">@vin.ard</a>) — Journal.
+        </p>
+
+        <div class="flex items-center gap-5">
+          <a href="https://vinard.my.id" class="hover:text-zinc-900 dark:hover:text-white transition font-medium">
+            vinard.my.id
+          </a>
+          <a href="https://instagram.com/vin.ard" target="_blank" rel="noopener noreferrer" class="hover:text-pink-500 transition inline-flex items-center gap-1.5 font-semibold">
+            <i class="fab fa-instagram"></i>
+            <span>Instagram</span>
+          </a>
+          <button
+            id="scroll-top-btn"
+            type="button"
+            class="w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 flex items-center justify-center transition"
+            aria-label="Kembali ke atas"
+          >
+            <i class="fas fa-arrow-up text-[10px]"></i>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==========================================
+         MODAL PEMBACA ARTIKEL (DISTRACTION-FREE READER)
+    =========================================== -->
+    <div
+      id="reader-modal"
+      class="fixed inset-0 z-50 bg-surface-light dark:bg-surface-dark opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="reader-title"
+    >
+      <!-- Top Bar Reader + Progress Membaca -->
+      <div class="relative shrink-0 h-16 px-4 sm:px-6 border-b border-zinc-200/80 dark:border-zinc-800/80 glass-bar bg-white/85 dark:bg-zinc-950/85 flex items-center justify-between gap-3">
+        <!-- Progress Bar di Bawah Header Reader -->
+        <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-transparent">
+          <div id="reader-progress" class="h-full bg-gradient-to-r from-brand-indigo to-pink-500 w-0 transition-[width] duration-75"></div>
+        </div>
+
+        <button
+          id="reader-close"
+          type="button"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+          aria-label="Tutup artikel"
+        >
+          <i class="fas fa-arrow-left text-xs"></i>
+          <span class="hidden sm:inline">Kembali ke Blog</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Pengaturan Ukuran Huruf Baca -->
+          <div class="hidden sm:inline-flex items-center bg-zinc-100 dark:bg-zinc-900 rounded-xl p-0.5 border border-zinc-200 dark:border-zinc-800">
+            <button id="font-dec-btn" type="button" class="w-8 h-8 rounded-lg text-xs font-bold hover:bg-white dark:hover:bg-zinc-800 transition" title="Perkecil teks" aria-label="Perkecil teks">A-</button>
+            <button id="font-inc-btn" type="button" class="w-8 h-8 rounded-lg text-xs font-bold hover:bg-white dark:hover:bg-zinc-800 transition" title="Perbesar teks" aria-label="Perbesar teks">A+</button>
+          </div>
+
+          <button
+            id="reader-share-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 h-10 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-bold hover:opacity-90 transition"
+            title="Salin tautan artikel"
+          >
+            <i class="fas fa-link text-xs"></i>
+            <span class="hidden sm:inline">Salin Tautan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Area Scroll Baca Artikel -->
+      <div id="reader-scroll" class="flex-grow overflow-y-auto">
+        <article class="max-w-3xl mx-auto px-5 sm:px-8 py-8 sm:py-14">
+          <!-- Meta Atas -->
+          <div class="flex flex-wrap items-center gap-2.5 text-xs mb-4">
+            <span id="reader-category" class="px-3 py-1 rounded-full bg-brand-indigo/10 text-brand-indigo font-bold uppercase tracking-wider text-[10.5px]"></span>
+            <span class="text-zinc-400">·</span>
+            <span id="reader-date" class="text-zinc-500 dark:text-zinc-400 font-medium"></span>
+            <span class="text-zinc-400">·</span>
+            <span id="reader-readtime" class="text-zinc-500 dark:text-zinc-400 font-medium inline-flex items-center gap-1.5">
+              <i class="far fa-clock text-[11px]"></i> <span></span>
+            </span>
+          </div>
+
+          <!-- Judul Artikel -->
+          <h1 id="reader-title" class="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.15] text-zinc-900 dark:text-white"></h1>
+
+          <!-- Ringkasan Pembuka -->
+          <p id="reader-excerpt" class="mt-4 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal"></p>
+
+          <!-- Baris Penulis -->
+          <div class="mt-6 pt-5 border-t border-zinc-200/80 dark:border-zinc-800/80 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center font-extrabold text-xs shrink-0">
+                AA
+              </div>
+              <div class="leading-tight">
+                <p id="reader-author" class="text-sm font-bold text-zinc-900 dark:text-white">Alvin Ardian</p>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400">@vin.ard · vinard.my.id</p>
+              </div>
+            </div>
+            <a
+              href="https://instagram.com/vin.ard"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-bold text-brand-indigo hover:underline inline-flex items-center gap-1.5"
+            >
+              <i class="fab fa-instagram"></i>
+              <span>Follow</span>
+            </a>
+          </div>
+
+          <!-- Gambar Cover Utama -->
+          <div id="reader-cover-wrap" class="mt-8 rounded-3xl overflow-hidden bg-zinc-200 dark:bg-zinc-900 border border-zinc-200/60 dark:border-zinc-800 shadow-soft">
+            <img
+              id="reader-cover"
+              src=""
+              referrerpolicy="no-referrer"
+              alt="Cover artikel"
+              class="w-full h-auto max-h-[520px] object-cover block"
+            />
+          </div>
+
+          <!-- Isi Artikel Terformat -->
+          <div id="reader-content" class="article-prose mt-10"></div>
+
+          <!-- Tags -->
+          <div id="reader-tags" class="mt-10 pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-wrap gap-2"></div>
+
+          <!-- Navigasi Artikel Sebelumnya / Berikutnya -->
+          <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              id="reader-prev-btn"
+              type="button"
+              class="hidden text-left p-4 rounded-2xl bg-white dark:bg-surface-darkCard border border-zinc-200/80 dark:border-zinc-800 hover:border-brand-indigo transition group"
+            >
+              <span class="text-[10.5px] font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+                <i class="fas fa-arrow-left text-[10px]"></i> Artikel Sebelumnya
+              </span>
+              <span id="reader-prev-title" class="block text-sm font-bold text-zinc-900 dark:text-white mt-1 line-clamp-1 group-hover:text-brand-indigo transition"></span>
+            </button>
+            <button
+              id="reader-next-btn"
+              type="button"
+              class="hidden text-left sm:text-right p-4 rounded-2xl bg-white dark:bg-surface-darkCard border border-zinc-200/80 dark:border-zinc-800 hover:border-brand-indigo transition group sm:col-start-2"
+            >
+              <span class="text-[10.5px] font-bold uppercase tracking-wider text-zinc-400 inline-flex items-center gap-1.5">
+                Artikel Berikutnya <i class="fas fa-arrow-right text-[10px]"></i>
+              </span>
+              <span id="reader-next-title" class="block text-sm font-bold text-zinc-900 dark:text-white mt-1 line-clamp-1 group-hover:text-brand-indigo transition"></span>
+            </button>
+          </div>
+
+          <!-- Artikel Terkait -->
+          <div id="reader-related-wrap" class="hidden mt-14 pt-10 border-t border-zinc-200/80 dark:border-zinc-800/80">
+            <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-brand-indigo mb-5">Bacaan Terkait</h3>
+            <div id="reader-related-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Container Notifikasi Toast (Pengganti alert) -->
+    <div
+      id="toast-container"
+      class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none max-w-[90vw]"
+      aria-live="polite"
+    ></div>
+
+    <!-- ==========================================
+         SCRIPT UTAMA BLOG: KONFIGURASI, API & MARKDOWN PARSER
+    =========================================== -->
+    <script>
+      /**
+       * =========================================================================
+       *  KONFIGURASI BLOG (CUKUP TEMPEL URL API APPS SCRIPT ANDA DI SINI!)
+       * =========================================================================
+       */
+      const BLOG_CONFIG = {
+        authorName: "Alvin Ardian",
+        handle: "@vin.ard",
+        portfolioUrl: "https://vinard.my.id",
+        instagramUrl: "https://instagram.com/vin.ard",
+
+        // Tempel URL Web App deployment dari Code.gs (berakhiran /exec)
+        // Contoh: "https://script.google.com/macros/s/AKfycbxxxx.../exec"
+        apiUrl: "https://script.google.com/macros/s/AKfycbxhrteGf1DoZ0aId_Nef2O8y1aS9WVlhmZemTWu7BY4pnCwTtw3_lHnCyzWBKJcJeoY/exec",
+
+        // Jumlah artikel per halaman sebelum tombol "Muat Artikel Lainnya"
+        pageSize: 9,
+      };
+
+      // Data contoh otomatis (HANYA ditampilkan jika apiUrl belum diisi atau gagal dijangkau)
+      const DEMO_POSTS = [
+        {
+          id: "demo-1",
+          slug: "menangkap-cahaya-tenang-dalam-fotografi-minimalis",
+          title: "Menangkap Cahaya Tenang dalam Fotografi Minimalis",
+          category: "Fotografi",
+          tags: "Minimalis, Cahaya Alami, Proses Kreatif",
+          excerpt:
+            "Bagaimana belajar mengurangi elemen dalam frame justru membantu setiap subjek bercerita dengan lebih jujur dan berkesan.",
+          content: `Saat baru mulai memotret, kita sering merasa perlu memasukkan sebanyak mungkin hal ke dalam satu frame. Padahal seiring waktu, hal yang paling sulit justru adalah mengetahui **apa yang harus ditinggalkan**.
+
+## Kekuatan Ruang Negatif
+
+Ruang kosong bukan berarti gambar tersebut tidak berisi. Ruang negatif bekerja seperti jeda dalam percakapan — ia memberi waktu bagi mata untuk beristirahat sekaligus mengarahkan fokus ke titik paling penting.
+
+> Foto yang tenang tidak harus sepi; ia hanya tahu bagian mana yang benar-benar layak untuk bicara.
+
+### Tiga Hal yang Selalu Saya Perhatikan
+
+- **Arah cahaya** sebelum mengatur kamera — golden hour dan cahaya jendela selalu jadi favorit.
+- **Keseimbangan garis** agar komposisi terasa stabil tanpa terlihat kaku.
+- **Kesabaran menunggu momen** selama beberapa detik tambahan setelah subjek merasa nyaman.
+
+## Penutup
+
+Minimalisme bukan aturan kaku. Cobalah keluar dengan satu lensa sederhana, kurangi distraksi, dan biarkan cahaya bekerja lebih banyak untuk Anda.`,
+          coverUrl: "https://placehold.co/1200x760/18181b/f4f4f1?text=Minimalist+Light+%E2%80%94+Journal",
+          author: "Alvin Ardian",
+          status: "published",
+          featured: true,
+          publishedAt: "2026-12-10",
+          readingTime: 3,
+        },
+        {
+          id: "demo-2",
+          slug: "membangun-arsip-visual-tanpa-ribet-dengan-apps-script",
+          title: "Membangun Arsip Visual & Blog Pribadi dengan Apps Script",
+          category: "Workflow",
+          tags: "Apps Script, Google Sheets, Personal Brand",
+          excerpt:
+            "Berbagi alasan di balik penggunaan Google Sheets dan Apps Script sebagai database ringan yang mudah dikelola langsung dari ponsel.",
+          content: `Sebagai kreator solo, saya ingin sistem manajemen konten yang **sederhana, gratis, dan tidak membutuhkan perawatan server**.
+
+## Kenapa Google Sheets?
+
+1. Mudah diakses dari HP maupun laptop kapan saja.
+2. Media foto tersimpan rapi di Google Drive pribadi.
+3. Bisa terhubung langsung ke halaman statis modern lewat API JSON.
+
+\`\`\`
+// Contoh struktur respons API sederhana
+{ "ok": true, "posts": [ ... ] }
+\`\`\`
+
+Dengan workflow seperti ini, fokus utama saya tetap berada pada berkarya dan menulis — bukan memikirkan masalah teknis server.`,
+          coverUrl: "https://placehold.co/1200x760/312e81/e0e7ff?text=Digital+Workflow+%26+Notes",
+          author: "Alvin Ardian",
+          status: "published",
+          featured: false,
+          publishedAt: "2026-12-02",
+          readingTime: 3,
+        },
+        {
+          id: "demo-3",
+          slug: "catatan-sore-berjalan-tanpa-tujuan-di-sudut-kota",
+          title: "Catatan Sore: Berjalan Tanpa Tujuan di Sudut Kota",
+          category: "Street",
+          tags: "Street Photography, Human Interest, Refleksi",
+          excerpt:
+            "Kadang frame terbaik justru ditemukan ketika kita tidak sedang terburu-buru mengejar jadwal pemotretan.",
+          content: `Ada perbedaan besar antara memotret dengan daftar konsep di kepala dan berjalan santai tanpa ekspektasi apa pun.
+
+### Melatih Kepekaan Sehari-hari
+
+Sore itu langit hanya mendung tipis, bukan sunset dramatis. Namun pantulan lampu toko pada trotoar yang baru diguyur hujan menciptakan ritme warna lembut yang sulit ditiru di studio.
+
+---
+
+Cobalah luangkan 30 menit seminggu hanya untuk berjalan membawa kamera. Lihat lebih banyak, tekan shutter lebih jarang.`,
+          coverUrl: "https://placehold.co/1200x760/27272a/d4d4d8?text=Evening+Walk+%E2%80%94+Street",
+          author: "Alvin Ardian",
+          status: "published",
+          featured: false,
+          publishedAt: "2026-11-24",
+          readingTime: 2,
+        },
+        {
+          id: "demo-4",
+          slug: "menjaga-konsistensi-warna-pada-portofolio-personal",
+          title: "Menjaga Konsistensi Warna pada Portofolio Personal",
+          category: "Editing",
+          tags: "Color Grading, Tone, Branding",
+          excerpt:
+            "Tips ringan agar nuansa visual dari galeri hingga feed Instagram tetap terasa harmonis tanpa membuat semua foto terlihat sama.",
+          content: `Konsistensi warna bukan berarti menempelkan satu preset identik pada seluruh foto.
+
+> Tone yang konsisten adalah tentang menjaga **karakter perasaan** yang sama di berbagai kondisi cahaya.
+
+Mulailah dari *white balance* yang bersih, kendalikan saturasi warna yang terlalu mencolok, lalu biarkan warna kulit tetap tampak natural.`,
+          coverUrl: "https://placehold.co/1200x760/4c1d95/ede9fe?text=Tone+%26+Color+Consistency",
+          author: "Alvin Ardian",
+          status: "published",
+          featured: false,
+          publishedAt: "2026-11-11",
+          readingTime: 2,
+        },
+      ];
+
+      // ==========================================
+      // STATE APLIKASI
+      // ==========================================
+      const state = {
+        allPosts: [],
+        filteredPosts: [],
+        featuredPost: null,
+        activeCategory: "ALL", // 'ALL' | kategori
+        searchQuery: "",
+        sortBy: "newest",
+        viewMode: "grid", // 'grid' | 'list'
+        visibleLimit: BLOG_CONFIG.pageSize,
+        currentPost: null,
+        readerFontSize: 1.03,
+        visitorCount: null,
+        visitTrackedInMemory: false,
+        isDemoMode: false,
+      };
+
+      // ==========================================
+      // UTILITAS AMAN (XSS-SAFE, COPY, TOAST, FORMAT)
+      // ==========================================
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function sanitizeUrl(raw) {
+        const u = String(raw || "").trim();
+        if (/^https?:\/\//i.test(u) || u.startsWith("/") || u.startsWith("#")) {
+          return u;
+        }
+        return "#";
+      }
+
+      function normalizeCategory(cat) {
+        const clean = String(cat || "Catatan").trim().replace(/\s+/g, " ");
+        return clean.charAt(0).toUpperCase() + clean.slice(1);
+      }
+
+      function resolveCoverUrl(post) {
+        if (post.coverFileId && String(post.coverFileId).trim() !== "") {
+          return `https://lh3.googleusercontent.com/d/${String(post.coverFileId).trim()}`;
+        }
+        return (
+          post.coverUrl ||
+          `https://placehold.co/1200x760/18181b/e4e4e7?text=${encodeURIComponent(post.category || "Journal")}`
+        );
+      }
+
+      function formatDateID(dateStr) {
+        if (!dateStr) return "Terbaru";
+        const parsed = new Date(dateStr);
+        if (isNaN(parsed.getTime())) return String(dateStr);
+        return parsed.toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      function estimateReadingTime(text, explicit) {
+        const num = Number(explicit);
+        if (num && num > 0) return Math.round(num);
+        const words = String(text || "")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean).length;
+        return Math.max(1, Math.round(words / 180));
+      }
+
+      function parseTags(raw) {
+        if (!raw) return [];
+        if (Array.isArray(raw)) return raw.map((t) => String(t).trim()).filter(Boolean);
+        return String(raw)
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean);
+      }
+
+      // Parser Markdown Aman (Escape HTML terlebih dulu agar bebas XSS)
+      function renderMarkdownSafe(rawInput) {
+        const text = String(rawInput || "").replace(/\r\n/g, "\n");
+        if (!text.trim()) return "<p>Belum ada isi artikel.</p>";
+
+        // 1. Pisahkan fenced code blocks agar isinya tidak diproses inline markdown
+        const codeBlocks = [];
+        const fenceRegex = new RegExp("\\x60\\x60\\x60([a-zA-Z0-9_-]*)\\n([\\s\\S]*?)\\x60\\x60\\x60", "g");
+        let work = text.replace(fenceRegex, (_, lang, code) => {
+          const idx = codeBlocks.length;
+          codeBlocks.push(`<pre><code>${escapeHtml(code.replace(/\n$/, ""))}</code></pre>`);
+          return `@@CODEBLOCK_${idx}@@`;
+        });
+
+        // Inline formatter (menerima string yang sudah di-escape HTML)
+        const formatInline = (str) => {
+          let s = escapeHtml(str);
+          // Inline code
+          s = s.replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>");
+          // Images: ![alt](url)
+          s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => {
+            const safe = sanitizeUrl(url);
+            return `<figure><img src="${safe}" alt="${alt}" referrerpolicy="no-referrer" onerror="this.src='https://placehold.co/900x540/27272a/a1a1aa?text=Gambar+Tidak+Tersedia'" />${
+              alt ? `<figcaption>${alt}</figcaption>` : ""
+            }</figure>`;
+          });
+          // Links: [label](url)
+          s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+            const safe = sanitizeUrl(url);
+            return `<a href="${safe}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+          });
+          // Bold & Italic
+          s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+          s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+          s = s.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+          return s;
+        };
+
+        // 2. Parse blok baris demi baris
+        const lines = work.split("\n");
+        const html = [];
+        let listType = null; // 'ul' | 'ol' | null
+        let paragraph = [];
+
+        const flushParagraph = () => {
+          if (paragraph.length) {
+            const joined = paragraph.join("<br />");
+            html.push(`<p>${joined}</p>`);
+            paragraph = [];
+          }
+        };
+        const closeList = () => {
+          if (listType) {
+            html.push(`</${listType}>`);
+            listType = null;
+          }
+        };
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          if (!trimmed) {
+            flushParagraph();
+            closeList();
+            continue;
+          }
+
+          // Placeholder code block
+          const cbMatch = trimmed.match(/^@@CODEBLOCK_(\d+)@@$/);
+          if (cbMatch) {
+            flushParagraph();
+            closeList();
+            html.push(codeBlocks[Number(cbMatch[1])] || "");
+            continue;
+          }
+
+          // Horizontal rule
+          if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
+            flushParagraph();
+            closeList();
+            html.push("<hr />");
+            continue;
+          }
+
+          // Headings
+          if (/^###\s+/.test(trimmed)) {
+            flushParagraph();
+            closeList();
+            html.push(`<h3>${formatInline(trimmed.replace(/^###\s+/, ""))}</h3>`);
+            continue;
+          }
+          if (/^##\s+/.test(trimmed)) {
+            flushParagraph();
+            closeList();
+            html.push(`<h2>${formatInline(trimmed.replace(/^##\s+/, ""))}</h2>`);
+            continue;
+          }
+          if (/^#\s+/.test(trimmed)) {
+            flushParagraph();
+            closeList();
+            html.push(`<h2>${formatInline(trimmed.replace(/^#\s+/, ""))}</h2>`);
+            continue;
+          }
+
+          // Blockquote
+          if (/^>\s?/.test(trimmed)) {
+            flushParagraph();
+            closeList();
+            html.push(`<blockquote>${formatInline(trimmed.replace(/^>\s?/, ""))}</blockquote>`);
+            continue;
+          }
+
+          // Unordered list
+          if (/^[-*]\s+/.test(trimmed)) {
+            flushParagraph();
+            if (listType !== "ul") {
+              closeList();
+              html.push("<ul>");
+              listType = "ul";
+            }
+            html.push(`<li>${formatInline(trimmed.replace(/^[-*]\s+/, ""))}</li>`);
+            continue;
+          }
+
+          // Ordered list
+          if (/^\d+\.\s+/.test(trimmed)) {
+            flushParagraph();
+            if (listType !== "ol") {
+              closeList();
+              html.push("<ol>");
+              listType = "ol";
+            }
+            html.push(`<li>${formatInline(trimmed.replace(/^\d+\.\s+/, ""))}</li>`);
+            continue;
+          }
+
+          // Baris gambar berdiri sendiri (tanpa dibungkus <p>)
+          if (/^!\[([^\]]*)\]\(([^)\s]+)\)$/.test(trimmed)) {
+            flushParagraph();
+            closeList();
+            html.push(formatInline(trimmed));
+            continue;
+          }
+
+          closeList();
+          paragraph.push(formatInline(line));
+        }
+
+        flushParagraph();
+        closeList();
+
+        return html.join("\n");
+      }
+
+      // Toast Notification
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toast-container");
+        if (!container) return;
+        const el = document.createElement("div");
+        const iconMap = {
+          success: "fa-circle-check text-emerald-400",
+          error: "fa-circle-exclamation text-rose-400",
+          info: "fa-circle-info text-indigo-400",
+        };
+        el.className =
+          "pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs sm:text-sm font-semibold shadow-float border border-white/10 dark:border-zinc-200 transition-all duration-300 translate-y-3 opacity-0";
+        el.innerHTML = `<i class="fas ${iconMap[type] || iconMap.info}"></i><span>${escapeHtml(message)}</span>`;
+        container.appendChild(el);
+        requestAnimationFrame(() => el.classList.remove("translate-y-3", "opacity-0"));
+        setTimeout(() => {
+          el.classList.add("translate-y-2", "opacity-0");
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      }
+
+      // Copy aman untuk iframe (execCommand)
+      function copyTextToClipboard(text, successMsg = "Berhasil disalin!") {
+        try {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.left = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(textarea);
+          showToast(ok ? successMsg : "Tidak dapat menyalin otomatis.", ok ? "success" : "error");
+        } catch (err) {
+          showToast("Gagal menyalin teks.", "error");
+        }
+      }
+
+      function animateCounter(el, targetValue, duration = 650, formatLocale = false) {
+        if (!el) return;
+        const startTime = performance.now();
+        function frame(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = Math.round(targetValue * eased);
+          el.textContent = formatLocale ? val.toLocaleString("id-ID") : val;
+          if (progress < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      // Pelacak kunjungan 1x per sesi browser (agar refresh tidak menambah angka)
+      const VISIT_SESSION_KEY = "vinard-blog-visit-counted";
+
+      function shouldTrackVisitNow() {
+        if (state.visitTrackedInMemory) return false;
+        try {
+          return sessionStorage.getItem(VISIT_SESSION_KEY) !== "1";
+        } catch (e) {
+          return true;
+        }
+      }
+
+      function markVisitTracked() {
+        state.visitTrackedInMemory = true;
+        try {
+          sessionStorage.setItem(VISIT_SESSION_KEY, "1");
+        } catch (e) {}
+      }
+
+      function updateVisitorCounterUI(count) {
+        const el = document.getElementById("stat-visitors");
+        if (!el) return;
+        if (typeof count === "number" && Number.isFinite(count) && count >= 0) {
+          state.visitorCount = count;
+          el.title = `${count.toLocaleString("id-ID")} kali kunjungan`;
+          animateCounter(el, count, 700, true);
+        } else {
+          el.textContent = "—";
+          el.title = "Perbarui deploy Code.gs untuk mengaktifkan hitungan pengunjung";
+        }
+      }
+
+      // ==========================================
+      // FETCH DATA BLOG DARI API APPS SCRIPT
+      // ==========================================
+      function updateSyncBadge(status, text) {
+        const badge = document.getElementById("sync-badge");
+        if (!badge) return;
+        if (status === "loading") {
+          badge.innerHTML = `<i class="fas fa-circle-notch animate-spin text-brand-indigo"></i><span>${escapeHtml(text)}</span>`;
+        } else if (status === "live") {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${escapeHtml(text)}</span>`;
+        } else if (status === "demo") {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${escapeHtml(text)}</span>`;
+        } else {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>${escapeHtml(text)}</span>`;
+        }
+      }
+
+      function buildApiUrl(base, trackVisit = false) {
+        const clean = String(base || "").trim();
+        if (!clean || clean.includes("PASTE_URL_WEB_APP")) return "";
+        const sep = clean.includes("?") ? "&" : "?";
+        const trackParam = trackVisit ? "&trackVisit=1" : "";
+        return `${clean}${sep}action=getPosts${trackParam}&_=${Date.now()}`;
+      }
+
+      async function fetchPosts(allowTrack = true) {
+        const trackVisit = allowTrack && shouldTrackVisitNow();
+        const endpoint = buildApiUrl(BLOG_CONFIG.apiUrl, trackVisit);
+        const banner = document.getElementById("status-banner");
+        const bannerText = document.getElementById("status-banner-text");
+
+        // Jika belum mengatur URL API, langsung tampilkan pratinjau contoh elegan
+        if (!endpoint) {
+          state.isDemoMode = true;
+          banner.classList.remove("hidden");
+          bannerText.innerHTML =
+            'Menampilkan <strong>artikel contoh</strong> untuk pratinjau. Tempel URL Web App Apps Script Anda di variabel <code class="font-mono font-bold">BLOG_CONFIG.apiUrl</code> pada file HTML ini untuk terhubung ke database Google Sheets.';
+          hydratePosts(DEMO_POSTS, null);
+          updateSyncBadge("demo", "Mode Pratinjau");
+          return;
+        }
+
+        banner.classList.add("hidden");
+        state.isDemoMode = false;
+        updateSyncBadge("loading", "Memuat jurnal...");
+
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 14000);
+          const response = await fetch(endpoint, { redirect: "follow", signal: controller.signal });
+          clearTimeout(timeoutId);
+
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const payload = await response.json();
+          const list = Array.isArray(payload) ? payload : payload.posts || [];
+          const hasVisitorCount =
+            payload && typeof payload.visitorCount === "number" && Number.isFinite(payload.visitorCount);
+
+          if (trackVisit && hasVisitorCount) {
+            markVisitTracked();
+          }
+
+          hydratePosts(list, hasVisitorCount ? payload.visitorCount : null);
+          updateSyncBadge("live", `Tersinkron · ${list.length} Artikel`);
+        } catch (err) {
+          console.error("Gagal mengambil data blog:", err);
+          state.isDemoMode = true;
+          banner.classList.remove("hidden");
+          bannerText.innerHTML =
+            "Database Apps Script belum dapat dijangkau dari jaringan ini. Menampilkan <strong>artikel contoh</strong> agar tampilan tetap bisa dijelajahi.";
+          hydratePosts(DEMO_POSTS, null);
+          updateSyncBadge("error", "Offline · Demo");
+        }
+      }
+
+      function hydratePosts(rawList, visitorCount = null) {
+        const normalized = rawList
+          .filter((p) => !p.status || String(p.status).toLowerCase() === "published")
+          .map((item, idx) => {
+            const title = String(item.title || "Tanpa Judul").trim();
+            const slug =
+              String(item.slug || "").trim() ||
+              `artikel-${idx}-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+            return {
+              id: String(item.id || idx),
+              slug,
+              title,
+              category: normalizeCategory(item.category),
+              tags: parseTags(item.tags),
+              excerpt: String(item.excerpt || "").trim(),
+              content: String(item.content || "").trim(),
+              coverUrl: resolveCoverUrl(item),
+              author: String(item.author || BLOG_CONFIG.authorName).trim(),
+              featured: item.featured === true || String(item.featured).toLowerCase() === "true",
+              publishedAt: String(item.publishedAt || item.createdAt || "2026-12-01").trim(),
+              readingTime: estimateReadingTime(item.content, item.readingTime),
+            };
+          })
+          .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+
+        state.allPosts = normalized;
+
+        // Tentukan 1 artikel unggulan
+        state.featuredPost = normalized.find((p) => p.featured) || normalized[0] || null;
+
+        // Update KPI
+        const topics = new Set(normalized.map((p) => p.category));
+        animateCounter(document.getElementById("stat-posts"), normalized.length);
+        animateCounter(document.getElementById("stat-topics"), topics.size);
+        updateVisitorCounterUI(visitorCount);
+
+        renderFeatured();
+        buildCategoryChips();
+        applyFiltersAndRender();
+
+        // Deep-link hash #post=slug
+        if (window.location.hash.startsWith("#post=")) {
+          const slug = decodeURIComponent(window.location.hash.replace("#post=", ""));
+          const found = state.allPosts.find((p) => p.slug === slug);
+          if (found) openReader(found);
+        }
+      }
+
+      // Render Featured Spotlight
+      function renderFeatured() {
+        const container = document.getElementById("featured-container");
+        const post = state.featuredPost;
+
+        if (!post) {
+          container.innerHTML = "";
+          return;
+        }
+
+        container.innerHTML = `
+          <article
+            id="featured-card"
+            class="group cursor-pointer grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-surface-darkCard border border-zinc-200/80 dark:border-zinc-800 shadow-soft hover:border-brand-indigo/40 transition-all duration-300"
+          >
+            <div class="lg:col-span-7 relative overflow-hidden bg-zinc-200 dark:bg-zinc-900 min-h-[240px] sm:min-h-[340px] lg:min-h-[410px]">
+              <img
+                src="${escapeHtml(post.coverUrl)}"
+                referrerpolicy="no-referrer"
+                alt="${escapeHtml(post.title)}"
+                class="w-full h-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                onerror="this.src='https://placehold.co/1200x760/18181b/e4e4e7?text=Alvin+Ardian+Journal'"
+              />
+              <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-[10.5px] font-bold uppercase tracking-wider border border-white/15">
+                <i class="fas fa-star text-amber-300 text-[9px]"></i> Pilihan Utama
+              </span>
+            </div>
+
+            <div class="lg:col-span-5 p-6 sm:p-9 lg:p-11 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2.5 py-1 rounded-full bg-brand-indigo/10 text-brand-indigo font-bold text-[10.5px] uppercase tracking-wider">
+                    ${escapeHtml(post.category)}
+                  </span>
+                  <span class="text-zinc-400">·</span>
+                  <span class="text-zinc-500 dark:text-zinc-400 font-medium">${escapeHtml(formatDateID(post.publishedAt))}</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug text-zinc-900 dark:text-white group-hover:text-brand-indigo transition">
+                  ${escapeHtml(post.title)}
+                </h2>
+
+                <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                  ${escapeHtml(post.excerpt || "Baca cerita lengkapnya di dalam artikel ini.")}
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between pt-5 border-t border-zinc-200/80 dark:border-zinc-800/80">
+                <div class="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+                  <span class="font-semibold text-zinc-800 dark:text-zinc-200">${escapeHtml(post.author)}</span>
+                  <span>·</span>
+                  <span class="inline-flex items-center gap-1"><i class="far fa-clock text-[10px]"></i> ${post.readingTime} mnt baca</span>
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-bold group-hover:bg-brand-indigo group-hover:text-white transition">
+                  <span>Baca</span>
+                  <i class="fas fa-arrow-right text-[10px]"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+
+        const card = document.getElementById("featured-card");
+        card.addEventListener("click", () => {
+          openReader(post);
+        });
+      }
+
+      // Build Category Chips
+      function buildCategoryChips() {
+        const container = document.getElementById("category-filters");
+        const counts = new Map();
+        state.allPosts.forEach((p) => counts.set(p.category, (counts.get(p.category) || 0) + 1));
+
+        const chips = [
+          { key: "ALL", label: "Semua", count: state.allPosts.length },
+          ...[...counts.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ key: k, label: k, count: v })),
+        ];
+
+        container.innerHTML = chips
+          .map((c) => {
+            const active = state.activeCategory === c.key;
+            const cls = active
+              ? "filter-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 shadow-sm"
+              : "filter-chip shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600";
+            return `<button type="button" data-category="${escapeHtml(c.key)}" class="${cls}">
+              <span>${escapeHtml(c.label)}</span>
+              <span class="opacity-60">${c.count}</span>
+            </button>`;
+          })
+          .join("");
+
+        container.querySelectorAll(".filter-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.activeCategory = btn.getAttribute("data-category");
+            state.visibleLimit = BLOG_CONFIG.pageSize;
+            buildCategoryChips();
+            applyFiltersAndRender();
+          });
+        });
+      }
+
+      // Filter, sort & render cards/list
+      function applyFiltersAndRender() {
+        const q = state.searchQuery.trim().toLowerCase();
+
+        let list = state.allPosts.filter((p) => {
+          if (state.activeCategory !== "ALL" && p.category !== state.activeCategory) {
+            return false;
+          }
+          if (q) {
+            const hay = `${p.title} ${p.category} ${p.excerpt} ${p.tags.join(" ")}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (state.sortBy === "oldest") {
+          list = list.slice().reverse();
+        } else if (state.sortBy === "title") {
+          list = list.slice().sort((a, b) => a.title.localeCompare(b.title, "id"));
+        }
+
+        state.filteredPosts = list;
+
+        const isFiltered = state.activeCategory !== "ALL" || q !== "";
+        document.getElementById("reset-filters-btn").classList.toggle("hidden", !isFiltered);
+
+        const shown = Math.min(list.length, state.visibleLimit);
+        document.getElementById("results-count").textContent =
+          list.length === 0 ? "Tidak ada artikel yang cocok." : `Menampilkan ${shown} dari ${list.length} artikel`;
+
+        const container = document.getElementById("posts-container");
+        if (list.length === 0) {
+          container.className = "w-full";
+          container.innerHTML = `
+            <div class="rounded-3xl bg-white dark:bg-surface-darkCard border border-zinc-200/80 dark:border-zinc-800 py-16 px-6 text-center">
+              <i class="far fa-newspaper text-3xl text-zinc-300 dark:text-zinc-700 mb-3"></i>
+              <p class="text-sm font-bold text-zinc-700 dark:text-zinc-200">Belum ada tulisan yang sesuai</p>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                Coba ubah kata kunci atau pilih kategori lain.
+              </p>
+            </div>
+          `;
+          document.getElementById("load-more-wrap").classList.add("hidden");
+          return;
+        }
+
+        const visible = list.slice(0, state.visibleLimit);
+
+        if (state.viewMode === "list") {
+          container.className =
+            "flex flex-col divide-y divide-zinc-200/80 dark:divide-zinc-800/80 bg-white dark:bg-surface-darkCard rounded-3xl border border-zinc-200/80 dark:border-zinc-800 overflow-hidden";
+          container.innerHTML = visible
+            .map((p) => `
+              <article data-open-slug="${escapeHtml(p.slug)}" class="group flex flex-col sm:flex-row sm:items-center gap-4 p-4 sm:p-5 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 cursor-pointer transition">
+                <div class="w-full sm:w-36 h-40 sm:h-24 rounded-2xl overflow-hidden bg-zinc-200 dark:bg-zinc-900 shrink-0">
+                  <img src="${escapeHtml(p.coverUrl)}" referrerpolicy="no-referrer" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/27272a/a1a1aa?text=Journal'" />
+                </div>
+                <div class="flex-grow min-w-0 space-y-1.5">
+                  <div class="flex items-center gap-2 text-[11px] font-semibold">
+                    <span class="text-brand-indigo uppercase tracking-wider">${escapeHtml(p.category)}</span>
+                    <span class="text-zinc-400">·</span>
+                    <span class="text-zinc-500 dark:text-zinc-400">${escapeHtml(formatDateID(p.publishedAt))}</span>
+                    <span class="text-zinc-400">·</span>
+                    <span class="text-zinc-500 dark:text-zinc-400">${p.readingTime} mnt</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-zinc-900 dark:text-white group-hover:text-brand-indigo transition leading-snug line-clamp-2">${escapeHtml(p.title)}</h3>
+                  <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 line-clamp-1">${escapeHtml(p.excerpt)}</p>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                  <span class="w-9 h-9 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500 group-hover:bg-brand-indigo group-hover:text-white transition">
+                    <i class="fas fa-arrow-up-right-from-square text-[11px]"></i>
+                  </span>
+                </div>
+              </article>
+            `)
+            .join("");
+        } else {
+          container.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6";
+          container.innerHTML = visible
+            .map((p) => `
+              <article data-open-slug="${escapeHtml(p.slug)}" class="group cursor-pointer flex flex-col rounded-3xl overflow-hidden bg-white dark:bg-surface-darkCard border border-zinc-200/80 dark:border-zinc-800 shadow-soft hover:-translate-y-1 hover:border-brand-indigo/40 transition-all duration-300">
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-zinc-200 dark:bg-zinc-900">
+                  <img src="${escapeHtml(p.coverUrl)}" referrerpolicy="no-referrer" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover transition duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x500/27272a/a1a1aa?text=Journal'" />
+                </div>
+
+                <div class="p-5 sm:p-6 flex flex-col flex-grow justify-between gap-4">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                      <span class="px-2.5 py-0.5 rounded-full bg-brand-indigo/10 text-brand-indigo font-bold uppercase tracking-wider text-[10px]">
+                        ${escapeHtml(p.category)}
+                      </span>
+                      <span class="text-zinc-400 font-medium">${escapeHtml(formatDateID(p.publishedAt))}</span>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-extrabold tracking-tight leading-snug text-zinc-900 dark:text-white group-hover:text-brand-indigo transition line-clamp-2">
+                      ${escapeHtml(p.title)}
+                    </h3>
+
+                    <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                      ${escapeHtml(p.excerpt || "Klik untuk membaca tulisan selengkapnya.")}
+                    </p>
+                  </div>
+
+                  <div class="pt-4 border-t border-zinc-200/70 dark:border-zinc-800/70 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+                    <span class="inline-flex items-center gap-1.5 font-medium">
+                      <i class="far fa-clock text-[10px]"></i> ${p.readingTime} mnt baca
+                    </span>
+                    <span class="font-bold text-zinc-800 dark:text-zinc-200 group-hover:text-brand-indigo inline-flex items-center gap-1 transition">
+                      Baca <i class="fas fa-arrow-right text-[10px]"></i>
+                    </span>
+                  </div>
+                </div>
+              </article>
+            `)
+            .join("");
+        }
+
+        // Bind klik buka artikel
+        container.querySelectorAll("[data-open-slug]").forEach((card) => {
+          card.addEventListener("click", () => {
+            const slug = card.getAttribute("data-open-slug");
+            const found = state.allPosts.find((p) => p.slug === slug);
+            if (found) openReader(found);
+          });
+        });
+
+        // Pagination
+        const remaining = list.length - shown;
+        const wrap = document.getElementById("load-more-wrap");
+        if (remaining > 0) {
+          wrap.classList.remove("hidden");
+          document.getElementById("load-more-remaining").textContent = `+${remaining}`;
+        } else {
+          wrap.classList.add("hidden");
+        }
+      }
+
+      // ==========================================
+      // MODAL PEMBACA ARTIKEL
+      // ==========================================
+      const readerModal = document.getElementById("reader-modal");
+      const readerScroll = document.getElementById("reader-scroll");
+
+      function openReader(post) {
+        state.currentPost = post;
+        document.getElementById("reader-category").textContent = post.category;
+        document.getElementById("reader-date").textContent = formatDateID(post.publishedAt);
+        document.getElementById("reader-readtime").querySelector("span").textContent = `${post.readingTime} menit baca`;
+        document.getElementById("reader-title").textContent = post.title;
+
+        const excerptEl = document.getElementById("reader-excerpt");
+        excerptEl.textContent = post.excerpt;
+        excerptEl.classList.toggle("hidden", !post.excerpt);
+
+        document.getElementById("reader-author").textContent = post.author || BLOG_CONFIG.authorName;
+
+        const coverWrap = document.getElementById("reader-cover-wrap");
+        const coverImg = document.getElementById("reader-cover");
+        if (post.coverUrl) {
+          coverImg.src = post.coverUrl;
+          coverImg.alt = post.title;
+          coverImg.onerror = () => {
+            coverImg.src = "https://placehold.co/1200x760/27272a/a1a1aa?text=Alvin+Ardian+Journal";
+          };
+          coverWrap.classList.remove("hidden");
+        } else {
+          coverWrap.classList.add("hidden");
+        }
+
+        const contentEl = document.getElementById("reader-content");
+        contentEl.style.setProperty("--reader-font-size", `${state.readerFontSize}rem`);
+        contentEl.innerHTML = renderMarkdownSafe(post.content);
+
+        // Tags
+        const tagsEl = document.getElementById("reader-tags");
+        if (post.tags && post.tags.length > 0) {
+          tagsEl.innerHTML = post.tags
+            .map(
+              (t) =>
+                `<span class="px-3 py-1 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 text-xs font-semibold">#${escapeHtml(t)}</span>`
+            )
+            .join("");
+          tagsEl.classList.remove("hidden");
+        } else {
+          tagsEl.classList.add("hidden");
+        }
+
+        // Prev / Next navigation
+        const idx = state.allPosts.findIndex((p) => p.slug === post.slug);
+        const prevBtn = document.getElementById("reader-prev-btn");
+        const nextBtn = document.getElementById("reader-next-btn");
+        if (idx > 0) {
+          const prevPost = state.allPosts[idx - 1];
+          prevBtn.classList.remove("hidden");
+          document.getElementById("reader-prev-title").textContent = prevPost.title;
+          prevBtn.onclick = () => openReader(prevPost);
+        } else {
+          prevBtn.classList.add("hidden");
+        }
+        if (idx >= 0 && idx < state.allPosts.length - 1) {
+          const nextPost = state.allPosts[idx + 1];
+          nextBtn.classList.remove("hidden");
+          document.getElementById("reader-next-title").textContent = nextPost.title;
+          nextBtn.onclick = () => openReader(nextPost);
+        } else {
+          nextBtn.classList.add("hidden");
+        }
+
+        // Artikel terkait (prioritaskan kategori sama)
+        const related = state.allPosts
+          .filter((p) => p.slug !== post.slug)
+          .sort((a, b) => (b.category === post.category ? 1 : 0) - (a.category === post.category ? 1 : 0))
+          .slice(0, 2);
+        const relWrap = document.getElementById("reader-related-wrap");
+        const relGrid = document.getElementById("reader-related-grid");
+        if (related.length > 0) {
+          relWrap.classList.remove("hidden");
+          relGrid.innerHTML = related
+            .map(
+              (r) => `
+              <button type="button" data-related-slug="${escapeHtml(r.slug)}" class="text-left p-4 rounded-2xl bg-white dark:bg-surface-darkCard border border-zinc-200/80 dark:border-zinc-800 hover:border-brand-indigo transition flex gap-3.5 items-center group">
+                <img src="${escapeHtml(r.coverUrl)}" referrerpolicy="no-referrer" alt="${escapeHtml(r.title)}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-zinc-200 dark:bg-zinc-900" onerror="this.src='https://placehold.co/300x300/27272a/a1a1aa?text=Note'" />
+                <div class="min-w-0">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-brand-indigo">${escapeHtml(r.category)}</span>
+                  <p class="text-sm font-bold text-zinc-900 dark:text-white line-clamp-2 leading-snug mt-0.5 group-hover:text-brand-indigo transition">${escapeHtml(r.title)}</p>
+                </div>
+              </button>`
+            )
+            .join("");
+          relGrid.querySelectorAll("[data-related-slug]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const target = state.allPosts.find((p) => p.slug === btn.getAttribute("data-related-slug"));
+              if (target) openReader(target);
+            });
+          });
+        } else {
+          relWrap.classList.add("hidden");
+        }
+
+        // Reset scroll pembaca & tampilkan
+        readerScroll.scrollTop = 0;
+        document.getElementById("reader-progress").style.width = "0%";
+        readerModal.classList.remove("opacity-0", "pointer-events-none");
+        readerModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        try {
+          history.replaceState(null, "", `#post=${encodeURIComponent(post.slug)}`);
+        } catch (e) {}
+      }
+
+      function closeReader() {
+        readerModal.classList.add("opacity-0", "pointer-events-none");
+        readerModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        state.currentPost = null;
+        if (window.location.hash.startsWith("#post=")) {
+          try {
+            history.replaceState(null, "", "#artikel");
+          } catch (e) {}
+        }
+      }
+
+      // ==========================================
+      // EVENT LISTENERS
+      // ==========================================
+      function bindEvents() {
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Dark / Light Toggle tersinkron dengan portofolio
+        const themeBtn = document.getElementById("theme-toggle");
+        const themeIcon = document.getElementById("theme-icon");
+        const syncThemeIcon = () => {
+          const isDark = document.documentElement.classList.contains("dark");
+          themeIcon.className = isDark ? "fas fa-sun text-sm text-amber-400" : "fas fa-moon text-sm";
+        };
+        syncThemeIcon();
+        themeBtn.addEventListener("click", () => {
+          document.documentElement.classList.toggle("dark");
+          const isDark = document.documentElement.classList.contains("dark");
+          try {
+            localStorage.setItem("vinard-theme", isDark ? "dark" : "light");
+          } catch (e) {}
+          syncThemeIcon();
+        });
+
+        // Mobile Menu Drawer
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const mobileIcon = document.getElementById("mobile-menu-icon");
+        let menuOpen = false;
+        const setMenu = (open) => {
+          menuOpen = open;
+          mobileBtn.setAttribute("aria-expanded", String(open));
+          mobileMenu.classList.toggle("max-h-0", !open);
+          mobileMenu.classList.toggle("opacity-0", !open);
+          mobileMenu.classList.toggle("pointer-events-none", !open);
+          mobileMenu.classList.toggle("max-h-96", open);
+          mobileMenu.classList.toggle("opacity-100", open);
+          mobileIcon.className = open ? "fas fa-xmark text-base" : "fas fa-bars text-sm";
+        };
+        mobileBtn.addEventListener("click", () => setMenu(!menuOpen));
+        document.querySelectorAll(".mobile-nav-link").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+        // Search (debounced)
+        let searchTimer;
+        document.getElementById("search-input").addEventListener("input", (e) => {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => {
+            state.searchQuery = e.target.value;
+            state.visibleLimit = BLOG_CONFIG.pageSize;
+            applyFiltersAndRender();
+          }, 180);
+        });
+
+        // Sort
+        document.getElementById("sort-select").addEventListener("change", (e) => {
+          state.sortBy = e.target.value;
+          applyFiltersAndRender();
+        });
+
+        // View Switcher
+        document.querySelectorAll(".view-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.viewMode = btn.getAttribute("data-view");
+            document.querySelectorAll(".view-btn").forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? "view-btn w-8 h-7 rounded-lg flex items-center justify-center text-xs bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 transition"
+                : "view-btn w-8 h-7 rounded-lg flex items-center justify-center text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition";
+            });
+            applyFiltersAndRender();
+          });
+        });
+
+        // Reset Filters
+        document.getElementById("reset-filters-btn").addEventListener("click", () => {
+          state.activeCategory = "ALL";
+          state.searchQuery = "";
+          document.getElementById("search-input").value = "";
+          buildCategoryChips();
+          applyFiltersAndRender();
+        });
+
+        // Pagination
+        document.getElementById("load-more-btn").addEventListener("click", () => {
+          state.visibleLimit += BLOG_CONFIG.pageSize;
+          applyFiltersAndRender();
+        });
+
+        // Refresh / Retry API
+        document.getElementById("refresh-btn").addEventListener("click", () => {
+          showToast("Menyinkronkan ulang jurnal...", "info");
+          fetchPosts(false);
+        });
+        document.getElementById("retry-live-btn").addEventListener("click", () => fetchPosts(true));
+
+        // Reader Events
+        document.getElementById("reader-close").addEventListener("click", closeReader);
+        document.getElementById("reader-share-btn").addEventListener("click", () => {
+          if (!state.currentPost) return;
+          const url = `${window.location.origin}${window.location.pathname}#post=${encodeURIComponent(
+            state.currentPost.slug
+          )}`;
+          copyTextToClipboard(url, "Tautan artikel disalin!");
+        });
+
+        // Font Size Reader
+        document.getElementById("font-inc-btn").addEventListener("click", () => {
+          state.readerFontSize = Math.min(1.32, +(state.readerFontSize + 0.08).toFixed(2));
+          document.getElementById("reader-content").style.setProperty("--reader-font-size", `${state.readerFontSize}rem`);
+        });
+        document.getElementById("font-dec-btn").addEventListener("click", () => {
+          state.readerFontSize = Math.max(0.88, +(state.readerFontSize - 0.08).toFixed(2));
+          document.getElementById("reader-content").style.setProperty("--reader-font-size", `${state.readerFontSize}rem`);
+        });
+
+        // Reader Scroll Progress
+        readerScroll.addEventListener(
+          "scroll",
+          () => {
+            const max = readerScroll.scrollHeight - readerScroll.clientHeight;
+            const pct = max > 0 ? (readerScroll.scrollTop / max) * 100 : 0;
+            document.getElementById("reader-progress").style.width = `${pct}%`;
+          },
+          { passive: true }
+        );
+
+        // Keyboard Esc tutup reader
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && readerModal.getAttribute("aria-hidden") === "false") {
+            closeReader();
+          }
+        });
+
+        // Scroll Top & Progress Halaman Utama
+        document.getElementById("scroll-top-btn").addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        window.addEventListener(
+          "scroll",
+          () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+            document.getElementById("scroll-progress").style.width = `${pct}%`;
+          },
+          { passive: true }
+        );
+
+        // Anti klik kanan gambar
+        document.addEventListener("contextmenu", (e) => {
+          if (e.target.tagName === "IMG") e.preventDefault();
+        });
+
+        // Scroll Reveal Observer
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1 }
+          );
+          document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+        } else {
+          document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        bindEvents();
+        fetchPosts(true);
+      });
+    </script>
+  </body>
+</html>
